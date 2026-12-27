@@ -2,8 +2,12 @@ name: Threads への投稿
 
 on:
   schedule:
-    - cron: "17 10 * * *"   # 19:17 JST
-    - cron: "47 11 * * *"   # 20:47 JST（予備。その日に投稿済みなら何もしない）
+    # 出す投稿がなければ何もしない。予約実行は遅れたり飛んだりするので、昼も夜も予備を入れている
+    - cron: "17 3 * * *"    # 12:17 JST（昼）
+    - cron: "37 4 * * *"    # 13:37 JST（昼の予備）
+    - cron: "17 10 * * *"   # 19:17 JST（夜）
+    - cron: "47 11 * * *"   # 20:47 JST（夜の予備）
+    - cron: "7 13 * * *"    # 22:07 JST（夜の予備）
   push:                      # 設定を変えたときは、投稿せずに合言葉の確認だけする
     branches: [main]
     paths: ["threads/config.json"]
@@ -27,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 前の回の記録が入った、いちばん新しい状態で動かす
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

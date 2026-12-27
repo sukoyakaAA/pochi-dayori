@@ -1,5 +1,5 @@
 {
-  "_note": "enabled が true で、username のアカウントにつながったときだけ投稿する",
+  "_note": "enabled が true で、username のアカウントにつながったときだけ投稿する。昼は slot に noon と書く",
   "enabled": true,
   "username": "pochi.dayori",
   "site": "https://sukoyakaaa.github.io/pochi-dayori/"
