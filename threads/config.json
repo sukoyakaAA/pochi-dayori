@@ -1,4 +1,5 @@
 {
+  "_note": "enabled が true で、username のアカウントにつながったときだけ投稿する",
   "enabled": false,
   "username": "",
   "site": "https://sukoyakaaa.github.io/pochi-dayori/"
