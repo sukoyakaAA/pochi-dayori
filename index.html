@@ -6,14 +6,14 @@
 <title>ぽち便り</title>
 <meta name="description" content="おやつと暮らしの便利グッズを、1万円未満だけでテーマごとにまとめています。">
 <link rel="canonical" href="https://sukoyakaaa.github.io/pochi-dayori/">
-<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png?v=2"><link rel="apple-touch-icon" href="icon.png?v=2">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ぽち便り">
 <meta property="og:title" content="ぽち便り｜おやつと便利グッズ、ぜんぶ1万円未満">
 <meta property="og:description" content="おやつと暮らしの便利グッズを、1万円未満だけでテーマごとにまとめています。"><meta property="og:url" content="https://sukoyakaaa.github.io/pochi-dayori/">
-<meta property="og:image" content="https://sukoyakaaa.github.io/pochi-dayori/icon.png"><meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sukoyakaaa.github.io/pochi-dayori/icon.png?v=2"><meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#2a120d);--ink:light-dark(#43190f,#ffeef0);--pink:light-dark(#ffc4d0,#6b2436);--soft:light-dark(#fff0f3,#3b1a17);--choco:#43190f;--lemon:#ffd83d;--red:#d92b3f;--sub:light-dark(#7a4a40,#e3b9b8)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10211e);--ink:light-dark(#17403a,#e9f6f1);--pink:light-dark(#b5dfd3,#1f5248);--soft:light-dark(#eaf6f2,#1a332e);--choco:#17403a;--lemon:#ffd9c7;--btn:#c9462c;--go:light-dark(#b23a22,#ff9d86);--red:#c9462c;--sub:light-dark(#46655f,#a9c9c1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
@@ -84,14 +84,15 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .list{padding-block:36px 56px}
 .f{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .f button{font:700 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:none;color:var(--ink);cursor:pointer}
+@media(max-width:400px){.f{gap:7px}.f button{padding:0 11px!important;font-size:15px!important}}
 .f button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:24px}
 .c{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--soft);text-decoration:none}
-.c .p{display:flex;justify-content:center;gap:6px;padding:20px 12px}
-.c .p svg{width:30%;max-width:92px;aspect-ratio:1}
+.c .p{display:flex;justify-content:center;gap:6px;padding:18px 12px 0}
+.c .p svg{width:30%;max-width:92px;height:auto;aspect-ratio:1}
 .c .t{padding:16px 18px 20px;display:grid;gap:8px}
 .c h3{font-size:19px}
-.go{font-weight:900;color:light-dark(#b81f33,#ff9dab)}
+.go{font-weight:900;color:var(--go)}
 </style>
 <section class="list"><div class="w">
 <h2 style="font-size:28px">まとめをさがす</h2>
@@ -115,7 +116,7 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .i h2{font-size:21px}.i .cap{font-weight:900;font-size:17px;margin-top:4px}
 .i dl{grid-column:1/-1;margin:10px 0 14px;display:grid;grid-template-columns:7em 1fr;gap:6px 10px}
 .i dt{font-weight:900}.i dd{margin:0}
-.b{grid-column:1/-1;align-self:end;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;background:#c4233a;color:#fff;font-weight:900;font-size:17px;text-decoration:none}
+.b{grid-column:1/-1;align-self:end;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;background:var(--btn);color:#fff;font-weight:900;font-size:17px;text-decoration:none}
 footer{background:var(--choco);color:#ffeef0;padding-block:28px 36px}
 footer p{max-width:46em;font-size:15px}footer p+p{margin-top:8px}
 </style>
