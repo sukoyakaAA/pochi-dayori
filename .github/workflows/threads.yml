@@ -1,0 +1,50 @@
+name: Threads への投稿
+
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 19:17 JST
+    - cron: "47 11 * * *"   # 20:47 JST（予備。その日に投稿済みなら何もしない）
+  push:                      # 設定を変えたときは、投稿せずに合言葉の確認だけする
+    branches: [main]
+    paths: ["threads/config.json"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check=合言葉の確認 / draft=今日の下書き / post=今日の分を投稿"
+        type: choice
+        options: [check, draft, post]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 実行
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          MODE: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'post' }}
+        run: |
+          case "$MODE" in
+            check) python scripts/threads_post.py --check ;;
+            draft) python scripts/threads_post.py --dry-run ;;
+            *) python scripts/threads_post.py ;;
+          esac
+      - name: 投稿の記録を保存
+        run: |
+          if [ -f threads/log.json ]; then
+            git config user.name "pochi-bot"
+            git config user.email "pochi-bot@users.noreply.github.com"
+            git add threads/log.json
+            git diff --cached --quiet || { git commit -m "Threadsに投稿"; git pull --rebase origin main; git push; }
+          fi
