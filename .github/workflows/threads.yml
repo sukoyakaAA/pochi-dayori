@@ -2,15 +2,12 @@ name: Threads への投稿
 
 on:
   schedule:
-    # 出す投稿がなければ何もしない。予約実行は遅れたり飛んだりするので、昼も夜も予備を入れている
-    - cron: "17 3 * * *"    # 12:17 JST（昼）
-    - cron: "37 4 * * *"    # 13:37 JST（昼の予備）
-    - cron: "17 10 * * *"   # 19:17 JST（夜）
-    - cron: "47 11 * * *"   # 20:47 JST（夜の予備）
-    - cron: "7 13 * * *"    # 22:07 JST（夜の予備）
+    # GitHubの予約は何時間も遅れたり飛んだりするので、昼11時台〜夜23時台に30分おきで動かす。
+    # 出す時間になった投稿がなければ何もしない。二重投稿は scripts/threads_post.py で防いでいる
+    - cron: "13,43 2-14 * * *"
   push:                      # 設定を変えたときは、投稿せずに合言葉の確認だけする
     branches: [main]
-    paths: ["threads/config.json"]
+    paths: ["threads/config.json", "threads/run.txt"]   # run.txt を変えると、出す時間になった投稿をすぐ出す
   workflow_dispatch:
     inputs:
       mode:
@@ -39,7 +36,7 @@ jobs:
       - name: 実行
         env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          MODE: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'post' }}
+          MODE: ${{ github.event_name == 'push' && (contains(join(github.event.commits.*.modified, ','), 'threads/run.txt') || contains(join(github.event.commits.*.added, ','), 'threads/run.txt')) && 'post' || github.event_name == 'push' && 'check' || inputs.mode || 'post' }}
         run: |
           case "$MODE" in
             check) python scripts/threads_post.py --check ;;
