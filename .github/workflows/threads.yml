@@ -29,6 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 2
           ref: main   # 前の回の記録が入った、いちばん新しい状態で動かす
       - uses: actions/setup-python@v5
         with:
@@ -36,8 +37,11 @@ jobs:
       - name: 実行
         env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          MODE: ${{ github.event_name == 'push' && (contains(join(github.event.commits.*.modified, ','), 'threads/run.txt') || contains(join(github.event.commits.*.added, ','), 'threads/run.txt')) && 'post' || github.event_name == 'push' && 'check' || inputs.mode || 'post' }}
+          MODE: ${{ inputs.mode || (github.event_name == 'push' && 'push') || 'post' }}
         run: |
+          if [ "$MODE" = push ]; then
+            if git diff --name-only HEAD~1 HEAD | grep -qx threads/run.txt; then MODE=post; else MODE=check; fi
+          fi
           case "$MODE" in
             check) python scripts/threads_post.py --check ;;
             draft) python scripts/threads_post.py --dry-run ;;
