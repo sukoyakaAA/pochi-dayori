@@ -10,7 +10,6 @@
 - slot が noon の投稿は昼（12時以降）、書いていない投稿は夜（19時以降）に出す。
 - 予定の時間から24時間を過ぎた投稿は、季節外れになるので出さない。
 - 直前の投稿から1時間たっていないとき、同じ文章がもう出ているときは出さない。
-- GitHub の予約実行が遅れて日本時間の0時〜10時台に動いたときは出さない（深夜や明け方に出ないように。遅れた分は次の昼以降の回で出る）。
 """
 import datetime as dt
 import json
@@ -130,9 +129,6 @@ def main():
             return
         if any(x.get("at") and now - dt.datetime.fromisoformat(x["at"]) < dt.timedelta(hours=1) for x in log):
             print("さっき投稿したばかりなので、次の回にします。")
-            return
-        if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now.hour < 11:
-            print(f"予約の実行が遅れて{now:%H時%M分}に動いたので、深夜・明け方は出さずに次の回にします。")
             return
     if not TOKEN:
         note("THREADS_ACCESS_TOKEN が未登録です", "warning")
