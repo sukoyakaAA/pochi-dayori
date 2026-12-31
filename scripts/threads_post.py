@@ -7,7 +7,7 @@
 - config.json の enabled が true で、つながったアカウントが username と同じときだけ投稿する。
 - サイト（広告リンクあり）へのリンクや動画が付く投稿は、必ず【PR】で始める。
 - 動画の処理に失敗したら、文字とリンクだけで投稿する。
-- slot が noon の投稿は昼（12時以降）、書いていない投稿は夜（18時以降。GitHubの予約が18時半ごろに動くことが多いため）に出す。
+- slot が morning の投稿は朝（8時以降）、noon の投稿は昼（12時以降）、書いていない投稿は夜（18時以降。GitHubの予約が18時半ごろに動くことが多いため）に出す。
 - 予定の時間から24時間を過ぎた投稿は、季節外れになるので出さない。
 - 直前の投稿から1時間たっていないとき、同じ文章がもう出ているときは出さない。
 """
@@ -27,7 +27,7 @@ CONF = json.loads((D / "config.json").read_text(encoding="utf-8"))
 POSTS = json.loads((D / "posts.json").read_text(encoding="utf-8"))
 LOG = D / "log.json"
 JST = dt.timezone(dt.timedelta(hours=9))
-SLOT = {"noon": 12, "night": 18}
+SLOT = {"morning": 8, "noon": 12, "night": 18}
 API = os.environ.get("THREADS_API", "https://graph.threads.net/v1.0")
 WAIT = float(os.environ.get("THREADS_WAIT", "10"))
 TOKEN = os.environ.get("THREADS_ACCESS_TOKEN", "")
